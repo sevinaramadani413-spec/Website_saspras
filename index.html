@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASPRAS | Sistem Peminjaman Barang Sekolah</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HALAMAN LOGIN -->
+<div id="loginScreen" class="login-container">
+    <div class="login-box">
+        <div class="login-logo">
+            <i class="fas fa-box-open"></i>
+        </div>
+        <h1>SASPRAS</h1>
+        <p>Sistem Peminjaman Barang Sekolah</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+
+        <p class="login-footer">© 2026 SASPRAS</p>
+    </div>
+</div>
+
+<!-- APLIKASI -->
+<div id="appShell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <div>
+                <h2>SASPRAS</h2>
+                <small>School Inventory</small>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <a href="#" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li id="menuBarang">
+                <a href="#" data-page="barang">
+                    <i class="fas fa-boxes-stacked"></i>
+                    Data Barang
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="peminjaman">
+                    <i class="fas fa-hand-holding"></i>
+                    Peminjaman
+                </a>
+            </li>
+
+            <li id="menuPengembalian">
+                <a href="#" data-page="pengembalian">
+                    <i class="fas fa-rotate-left"></i>
+                    Pengembalian
+                </a>
+            </li>
+
+            <li>
+                <a href="#" data-page="riwayat">
+                    <i class="fas fa-clock-rotate-left"></i>
+                    Riwayat
+                </a>
+            </li>
+
+            <li id="menuPengguna" style="display:none;">
+                <a href="#" data-page="pengguna">
+                    <i class="fas fa-users"></i>
+                    Kelola Pengguna
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                <i class="fas fa-right-from-bracket"></i>
+                Keluar
+            </button>
+        </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Selamat datang di SASPRAS</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span id="adminName">Pengguna</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <div class="welcome-card">
+                <div>
+                    <h2>Selamat Datang di SASPRAS!</h2>
+                    <p>Sistem informasi peminjaman barang sekolah.</p>
+                </div>
+                <i class="fas fa-school"></i>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <div>
+                        <p>Total Jenis Barang</p>
+                        <h2 id="totalBarang">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div>
+                        <p>Barang Tersedia</p>
+                        <h2 id="barangTersedia">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-hand-holding"></i>
+                    </div>
+                    <div>
+                        <p>Barang Dipinjam</p>
+                        <h2 id="barangDipinjam">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <p>Barang Dikembalikan</p>
+                        <h2 id="barangKembali">0</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA BARANG -->
+        <section id="barang" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Data Barang</h2>
+                    <p>Kelola inventaris barang sekolah.</p>
+                </div>
+
+                <button id="btnTambahBarang" class="btn-primary">
+                    <i class="fas fa-plus"></i> Tambah Barang
+                </button>
+            </div>
+
+            <div id="formBarang" class="form-card hidden">
+                <h3>Form Data Barang</h3>
+
+                <form id="barangForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Kode Barang</label>
+                            <input type="text" id="kodeBarang" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Nama Barang</label>
+                            <input type="text" id="namaBarang" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Kategori</label>
+                            <input type="text" id="kategoriBarang" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Jumlah</label>
+                            <input type="number" id="jumlahBarang" min="1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Kondisi</label>
+                            <select id="kondisiBarang" required>
+                                <option value="">Pilih kondisi</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Rusak Ringan">Rusak Ringan</option>
+                                <option value="Rusak Berat">Rusak Berat</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Simpan Barang</button>
+                    <button type="button" id="btnBatalBarang" class="btn-secondary">Batal</button>
+                </form>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode</th>
+                                <th>Nama Barang</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th>Kondisi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="barangBody">
+                            <tr><td colspan="7">Belum ada data barang.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEMINJAMAN -->
+        <section id="peminjaman" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Peminjaman Barang</h2>
+                    <p>Isi formulir untuk mengajukan peminjaman.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="peminjamanForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Nama Peminjam</label>
+                            <input type="text" id="namaPeminjam" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Kelas / Bagian</label>
+                            <input type="text" id="kelasPeminjam" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Pilih Barang</label>
+                            <select id="pilihBarang" required>
+                                <option value="">Pilih barang</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Jumlah Pinjam</label>
+                            <input type="number" id="jumlahPinjam" min="1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Tanggal Pinjam</label>
+                            <input type="date" id="tanggalPinjam" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Rencana Pengembalian</label>
+                            <input type="date" id="tanggalKembali" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Ajukan Peminjaman
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PENGEMBALIAN -->
+        <section id="pengembalian" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Pengembalian Barang</h2>
+                    <p>Daftar peminjaman yang perlu dikelola.</p>
+                </div>
+
+                <button id="btnCetakPengembalian" class="btn-primary">
+                    <i class="fas fa-print"></i> Cetak
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Peminjam</th>
+                                <th>Barang</th>
+                                <th>Jumlah</th>
+                                <th>Tanggal Pinjam</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pengembalianBody">
+                            <tr><td colspan="7">Belum ada data.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIWAYAT -->
+        <section id="riwayat" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Riwayat Peminjaman</h2>
+                    <p>Daftar seluruh transaksi peminjaman.</p>
+                </div>
+
+                <button id="btnCetakPeminjaman" class="btn-primary">
+                    <i class="fas fa-print"></i> Cetak Riwayat
+                </button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Peminjam</th>
+                                <th>Kelas</th>
+                                <th>Barang</th>
+                                <th>Jumlah</th>
+                                <th>Tanggal Pinjam</th>
+                                <th>Tanggal Kembali</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="riwayatBody">
+                            <tr><td colspan="8">Belum ada riwayat.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
